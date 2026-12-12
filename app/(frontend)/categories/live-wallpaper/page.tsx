@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "../../_components/icons";
 import { PageShell } from "../../_components/page-shell";
