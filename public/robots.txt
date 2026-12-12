@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /studio
+Disallow: /cms-api
+
+Sitemap: https://4k-wallpaper-studio.vercel.app/sitemap.xml
