@@ -6,8 +6,8 @@ import { PageHero, PageShell } from "../_components/page-shell";
 import { getCategoriesData, getWallpapersData } from "../_data/cms-data";
 
 export const metadata: Metadata = {
-  title: "Wallpaper Categories",
-  description: "Browse original 4K AMOLED, nature, abstract, space, architecture and anime-inspired dark hero wallpapers.",
+  title: "4K Wallpaper Categories | Live, AMOLED & More",
+  description: "Explore original 4K wallpapers, animated live wallpapers, AMOLED designs, abstract art, space and architecture collections.",
 };
 
 export default async function CategoriesPage() {
@@ -22,7 +22,7 @@ export default async function CategoriesPage() {
     slug: "live-wallpaper",
     name: "Live Wallpapers",
     description: "Immersive, motion-inspired mobile backgrounds with glowing atmospheres and cinematic scenes.",
-    cover: "/wallpapers/liquid-titanium.webp",
+    cover: "/wallpapers/violet-orbit.webp",
   };
   const categories = [
     ...cmsCategories.filter((category) => category.slug !== animeCategory.slug && category.slug !== liveWallpaperCategory.slug),
