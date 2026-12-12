@@ -26,7 +26,7 @@ export const Media: CollectionConfig = {
     ],
   },
   upload: {
-    mimeTypes: ["image/*", "video/mp4", "video/webm"],
+    mimeTypes: ["image/*"],
     imageSizes: [
       { name: "card", width: 960, height: 640, position: "centre", withoutEnlargement: true },
       { name: "pinterest", width: 1000, height: 1500, position: "centre", withoutEnlargement: true },
@@ -41,7 +41,7 @@ export const Media: CollectionConfig = {
       type: "select",
       defaultValue: "wallpaper",
       required: true,
-      options: ["wallpaper", "live-video", "blog", "download", "brand", "other"],
+      options: ["wallpaper", "blog", "download", "brand", "other"],
     },
     { name: "caption", type: "textarea" },
     {
