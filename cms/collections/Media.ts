@@ -15,6 +15,16 @@ export const Media: CollectionConfig = {
     read: anyone,
     update: contentTeam,
   },
+  // Payload's legacy local thumbnail route is not available for remote R2
+  // objects. Point admin previews at the storage-backed card URL instead.
+  hooks: {
+    afterRead: [
+      ({ doc }) => ({
+        ...doc,
+        thumbnailURL: doc.sizes?.card?.url ?? doc.url ?? doc.thumbnailURL,
+      }),
+    ],
+  },
   upload: {
     mimeTypes: ["image/*"],
     imageSizes: [
