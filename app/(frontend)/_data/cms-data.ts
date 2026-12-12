@@ -158,7 +158,18 @@ export async function getWallpaperData(slug: string) {
 
 export async function getCategoriesData() {
   const documents = await getCmsDocuments<PayloadCategory>("categories", "_order");
-  return documents?.length ? documents.map(toCategory) : demoCategories.map((item) => ({ ...item }));
+  const categories = documents?.length
+    ? documents.map(toCategory)
+    : demoCategories.map((item) => ({ ...item }));
+  const liveCategory = {
+    slug: "live-wallpaper",
+    name: "Live Wallpapers",
+    description: "Original animated video wallpapers and downloadable motion loops for mobile screens.",
+    cover: "/wallpapers/violet-orbit.webp",
+  };
+  return categories.some((category) => category.slug === liveCategory.slug)
+    ? categories
+    : [...categories, liveCategory];
 }
 
 export async function getCategoryData(slug: string) {
