@@ -228,6 +228,12 @@ export const categories = [
     description: "Original structures, symmetry and cinematic material studies.",
     cover: "/wallpapers/neon-monolith.webp",
   },
+  {
+    slug: "live-wallpaper",
+    name: "Live Wallpapers",
+    description: "Original animated video wallpapers and downloadable motion loops for mobile screens.",
+    cover: "/wallpapers/violet-orbit.webp",
+  },
 ] as const;
 
 export const collections = [
