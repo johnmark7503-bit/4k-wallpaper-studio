@@ -35,7 +35,12 @@ export default async function CategoriesPage() {
       <PageHero eyebrow="Browse by atmosphere" title="Wallpaper categories" description="Every category is built from original artwork, with real 4K downloads and no copyrighted characters." />
       <section className="contentShell categoryIndexGrid">
         {categories.map((category) => {
-          const count = wallpapers.filter((wallpaper) => wallpaper.categorySlug === category.slug).length;
+          const count = wallpapers.filter(
+            (wallpaper) =>
+              wallpaper.categorySlug === category.slug ||
+              (category.slug === "live-wallpaper" &&
+                wallpaper.tags.some((tag) => tag.toLowerCase().includes("live wallpaper"))),
+          ).length;
           return (
             <article className="categoryIndexCard" key={category.slug}>
               <Link href={`/categories/${category.slug}`}>
