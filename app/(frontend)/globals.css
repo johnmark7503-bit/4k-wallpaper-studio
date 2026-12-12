@@ -3799,3 +3799,170 @@ button.browseTab {
     padding-top: 88px;
   }
 }
+
+
+/* Live Wallpapers editorial landing page */
+.liveHero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(340px, .98fr);
+  align-items: center;
+  min-height: 760px;
+  overflow: hidden;
+  padding: 150px max(6vw, 28px) 88px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 76% 48%, rgba(78, 54, 166, .22), transparent 34rem),
+    radial-gradient(ellipse at 14% 90%, rgba(0, 185, 205, .08), transparent 28rem),
+    #03070b;
+}
+.liveHero::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #03070b 0%, transparent 65%, rgba(3,7,11,.2) 100%);
+  content: "";
+}
+.liveHeroCopy { position: relative; z-index: 2; width: min(100%, 650px); }
+.liveHeroCopy h1 {
+  max-width: 680px;
+  margin: 0;
+  font-size: clamp(58px, 7.1vw, 104px);
+  font-weight: 760;
+  letter-spacing: -.078em;
+  line-height: .94;
+  text-wrap: balance;
+}
+.liveHeroCopy h1 span, .liveIntro h2 span, .liveSectionHeading h2 span, .liveClosing h2 span {
+  color: var(--cyan);
+}
+.liveLead {
+  max-width: 560px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.75;
+}
+.liveHeroActions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.liveHeroNote {
+  display: flex; align-items: center; gap: 10px; margin-top: 38px;
+  color: #9aabb4; font-size: 10px; font-weight: 750; letter-spacing: .16em;
+}
+.liveHeroNote > span:not(.livePulse) { color: var(--cyan); }
+.livePulse {
+  display: inline-block; width: 7px; height: 7px; flex: 0 0 7px;
+  border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan);
+}
+.liveHeroVisual {
+  position: relative; display: grid; min-height: 530px; place-items: center;
+}
+.liveVisualGlow {
+  position: absolute; width: 370px; height: 370px; border-radius: 50%;
+  background: rgba(93, 67, 211, .23); filter: blur(90px);
+}
+.livePhoneFrame {
+  position: relative; width: min(66%, 310px); aspect-ratio: 9 / 18.5;
+  overflow: hidden; border: 7px solid #1a252d; border-radius: 38px;
+  background: #10121e; box-shadow: 0 35px 100px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.16), 0 0 70px rgba(94,73,207,.18);
+  transform: rotate(5deg);
+}
+.livePhoneFrame::after {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.28), transparent 40%, rgba(0,0,0,.24));
+  content: "";
+}
+.livePhoneFrame img { object-fit: cover; }
+.livePhoneOverlay {
+  position: absolute; z-index: 2; top: 18%; right: 0; left: 0;
+  display: grid; justify-items: center; color: white; text-shadow: 0 2px 20px rgba(0,0,0,.45);
+}
+.livePhoneOverlay span { font-size: clamp(48px, 5vw, 68px); font-weight: 350; letter-spacing: -.07em; }
+.livePhoneOverlay small { margin-top: 4px; font-size: 9px; letter-spacing: .2em; }
+.liveFloatingLabel {
+  position: absolute; z-index: 3; right: 0; bottom: 18%; display: flex; align-items: center; gap: 10px;
+  padding: 13px 16px; border: 1px solid var(--line-bright); border-radius: 7px;
+  background: rgba(5,12,18,.8); color: #dbe6e9; font-size: 10px; font-weight: 750; letter-spacing: .13em;
+  backdrop-filter: blur(14px);
+}
+.liveVisualCaption {
+  position: absolute; bottom: 3%; left: 12%; color: #82939d;
+  font-size: 10px; font-weight: 700; letter-spacing: .2em;
+}
+.liveTicker {
+  display: flex; justify-content: space-around; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 22px 24px; border-bottom: 1px solid var(--line);
+  background: #060d12; color: #a8b7be; font-size: 10px; font-weight: 750; letter-spacing: .17em;
+}
+.liveTicker i { color: var(--cyan); font-style: normal; }
+.liveIntro {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 60px;
+  padding-top: 112px; padding-bottom: 54px;
+}
+.liveIntro h2, .liveSectionHeading h2, .liveClosing h2 {
+  margin: 0; font-size: clamp(42px, 5.2vw, 68px); font-weight: 740; letter-spacing: -.07em; line-height: .99;
+}
+.liveIntro > p { max-width: 570px; margin: 0 0 5px; color: var(--muted); font-size: 17px; line-height: 1.8; }
+.liveFeatures {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  padding-top: 30px; padding-bottom: 110px;
+}
+.liveFeature { padding: 27px 30px 8px 0; border-top: 1px solid var(--line-bright); }
+.liveFeature + .liveFeature { padding-left: 30px; border-left: 1px solid var(--line); }
+.liveFeature > span { color: var(--cyan); font-size: 11px; font-weight: 750; letter-spacing: .15em; }
+.liveFeature h3 { margin: 28px 0 10px; font-size: 21px; letter-spacing: -.04em; }
+.liveFeature p { max-width: 310px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.liveCollection { padding-top: 75px; padding-bottom: 110px; border-top: 1px solid var(--line); }
+.liveSectionHeading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 38px; }
+.liveCount { padding-bottom: 8px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .17em; }
+.liveEmpty {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 26px;
+  padding: 34px; border: 1px solid var(--line); border-radius: 13px;
+  background: linear-gradient(115deg, rgba(10,23,31,.9), rgba(7,13,20,.72));
+}
+.liveEmptyMark {
+  display: grid; width: 58px; height: 58px; place-items: center; border: 1px solid rgba(5,217,244,.28);
+  border-radius: 12px; background: rgba(5,217,244,.07); color: var(--cyan);
+}
+.liveEmpty .eyebrow { margin-bottom: 10px; font-size: 10px; }
+.liveEmpty h3 { margin: 0; font-size: 23px; letter-spacing: -.04em; }
+.liveEmpty p:not(.eyebrow) { max-width: 600px; margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.liveEmpty .secondaryButton { white-space: nowrap; }
+.liveClosing {
+  display: flex; justify-content: space-between; align-items: center; gap: 30px;
+  margin-bottom: 100px; padding: 52px 56px; border: 1px solid rgba(5,217,244,.22);
+  border-radius: 14px; background: radial-gradient(ellipse at 85% 50%, rgba(5,217,244,.12), transparent 42%), #071016;
+}
+.liveClosing .eyebrow { margin-bottom: 14px; }
+@media (max-width: 900px) {
+  .liveHero { grid-template-columns: 1fr .8fr; min-height: 690px; padding-inline: 5vw; }
+  .liveHeroVisual { min-height: 430px; }
+  .livePhoneFrame { width: min(76%, 270px); }
+  .liveEmpty { grid-template-columns: auto minmax(0,1fr); }
+  .liveEmpty .secondaryButton { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 680px) {
+  .liveHero { grid-template-columns: 1fr; min-height: auto; padding: 118px 22px 44px; }
+  .liveHeroCopy h1 { font-size: clamp(54px, 16vw, 76px); }
+  .liveLead { margin-top: 19px; font-size: 15px; }
+  .liveHeroActions { align-items: stretch; flex-direction: column; }
+  .liveHeroActions > a { width: 100%; }
+  .liveHeroNote { margin-top: 25px; font-size: 9px; }
+  .liveHeroVisual { min-height: 440px; margin-top: 20px; }
+  .livePhoneFrame { width: min(56%, 230px); }
+  .liveFloatingLabel { right: 2%; bottom: 15%; font-size: 9px; }
+  .liveVisualCaption { left: 5%; bottom: 1%; }
+  .liveTicker { justify-content: center; gap: 11px; padding: 18px 12px; font-size: 8px; }
+  .liveTicker span:nth-of-type(n+3), .liveTicker i:nth-of-type(n+3) { display: none; }
+  .liveIntro { grid-template-columns: 1fr; gap: 22px; padding-top: 72px; padding-bottom: 38px; }
+  .liveIntro h2, .liveSectionHeading h2, .liveClosing h2 { font-size: 48px; }
+  .liveIntro > p { font-size: 15px; }
+  .liveFeatures { grid-template-columns: 1fr; padding-bottom: 70px; }
+  .liveFeature, .liveFeature + .liveFeature { padding: 22px 0; border-left: 0; }
+  .liveFeature h3 { margin-top: 16px; }
+  .liveCollection { padding-top: 55px; padding-bottom: 70px; }
+  .liveSectionHeading { align-items: flex-start; flex-direction: column; margin-bottom: 25px; }
+  .liveEmpty { grid-template-columns: 1fr; gap: 18px; padding: 24px; }
+  .liveEmpty .secondaryButton { grid-column: auto; width: 100%; white-space: normal; }
+  .liveClosing { align-items: flex-start; flex-direction: column; margin-bottom: 65px; padding: 34px 24px; }
+  .liveClosing .primaryButton { width: 100%; }
+}
