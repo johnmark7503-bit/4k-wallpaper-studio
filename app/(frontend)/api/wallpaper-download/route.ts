@@ -46,9 +46,9 @@ export async function GET(request: Request) {
   });
 
   const contentType = upstream.headers.get("content-type")?.toLowerCase() ?? "";
-  if (!upstream.ok || !contentType.startsWith("image/")) {
+  if (!upstream.ok || !(contentType.startsWith("image/") || contentType.startsWith("video/mp4") || contentType.startsWith("video/webm"))) {
     return Response.json(
-      { error: "The wallpaper image is temporarily unavailable." },
+      { error: "The wallpaper file is temporarily unavailable." },
       { status: 502 },
     );
   }
