@@ -40,7 +40,7 @@ export default async function CategoriesPage() {
               wallpaper.categorySlug === category.slug ||
               (category.slug === "live-wallpaper" &&
                 wallpaper.tags.some((tag) => tag.toLowerCase().includes("live wallpaper"))),
-          ).length;
+          ).length + (category.slug === "live-wallpaper" ? 1 : 0);
           return (
             <article className="categoryIndexCard" key={category.slug}>
               <Link href={`/categories/${category.slug}`}>
