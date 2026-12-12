@@ -7,6 +7,7 @@ export type Wallpaper = {
   description: string;
   src: string;
   downloadSrc: string;
+  liveVideoSrc?: string;
   downloadSources?: {
     phone: string;
     tablet: string;
