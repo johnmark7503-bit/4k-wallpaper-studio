@@ -25,6 +25,12 @@ export const Wallpapers: CollectionConfig = {
     { name: "description", type: "textarea", required: true, maxLength: 600 },
     { name: "previewImage", type: "upload", relationTo: "media", required: true },
     {
+      name: "liveVideo",
+      type: "upload",
+      relationTo: "media",
+      admin: { description: "Optional looping MP4 or WebM file for the Live Wallpapers collection. Upload a video in Media and select it here." },
+    },
+    {
       name: "downloads",
       type: "group",
       label: "Device downloads",
