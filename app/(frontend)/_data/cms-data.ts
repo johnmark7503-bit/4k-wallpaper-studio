@@ -61,6 +61,7 @@ function toWallpaper(document: PayloadWallpaper): Wallpaper {
   const category = typeof document.category === "object" ? document.category : null;
   const fallback = demoWallpapers.find((item) => item.slug === document.slug) ?? demoWallpapers[0];
   const desktop = mediaUrl(document.downloads.desktop4K, fallback.downloadSrc);
+  const liveVideo = (document as PayloadWallpaper & { liveVideo?: number | Media | null }).liveVideo;
   return {
     slug: document.slug,
     title: document.title,
@@ -71,6 +72,7 @@ function toWallpaper(document: PayloadWallpaper): Wallpaper {
     description: document.description,
     src: mediaUrl(document.previewImage, fallback.src),
     downloadSrc: desktop,
+    liveVideoSrc: mediaUrl(liveVideo, "") || undefined,
     downloadSources: {
       phone: mediaUrl(document.downloads.phone, desktop),
       tablet: mediaUrl(document.downloads.tablet, desktop),
