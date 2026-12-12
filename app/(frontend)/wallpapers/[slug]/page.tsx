@@ -75,6 +75,11 @@ export default async function WallpaperPage({ params }: WallpaperPageProps) {
             <h1>{wallpaper.title}</h1>
             <p className="wallpaperDescription">{wallpaper.description}</p>
             <WallpaperDownloadOptions downloadSrc={wallpaper.downloadSrc} downloadSources={wallpaper.downloadSources} slug={wallpaper.slug} />
+            {wallpaper.liveVideoSrc ? (
+              <a className="liveCmsDownload liveDetailDownload" href={`/api/wallpaper-download?source=${encodeURIComponent(wallpaper.liveVideoSrc)}&filename=${wallpaper.slug}-live-wallpaper.${wallpaper.liveVideoSrc.toLowerCase().includes(".mp4") ? "mp4" : "webm"}`}>
+                <Icon name="download" size={17} /> Download live wallpaper video
+              </a>
+            ) : null}
             <div className="wallpaperActions wallpaperSecondaryActions">
               <SaveButton slug={wallpaper.slug} />
               <ShareButton slug={wallpaper.slug} title={wallpaper.title} />
