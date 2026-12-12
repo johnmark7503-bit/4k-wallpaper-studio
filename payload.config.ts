@@ -34,6 +34,22 @@ const dirname = path.dirname(filename);
 const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 const mediaStorageProvider = getMediaStorageProvider();
 
+// pg-connection-string currently treats these legacy SSL modes as verify-full.
+// Set that equivalent explicitly to avoid a runtime warning and preserve the
+// existing certificate-verification behavior across future pg major versions.
+function normalizePostgresSslMode(connectionString: string) {
+  try {
+    const url = new URL(connectionString);
+    const sslMode = url.searchParams.get("sslmode");
+    if (sslMode && ["prefer", "require", "verify-ca"].includes(sslMode)) {
+      url.searchParams.set("sslmode", "verify-full");
+    }
+    return url.toString();
+  } catch {
+    return connectionString;
+  }
+}
+
 const mediaStoragePlugin = mediaStorageProvider === "r2"
   ? (() => {
       const r2 = getR2StorageConfig();
@@ -102,8 +118,9 @@ export default buildConfig({
   db: postgresAdapter({
     push: process.env.PAYLOAD_SCHEMA_PUSH === "true",
     pool: {
-      connectionString:
+      connectionString: normalizePostgresSslMode(
         process.env.DATABASE_URL ?? "postgres://payload:payload@127.0.0.1:5432/wallpaper_studio",
+      ),
       max: 10,
     },
   }),
