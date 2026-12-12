@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Icon } from "../../_components/icons";
 import { PageShell } from "../../_components/page-shell";
 import { WallpaperCard } from "../../_components/wallpaper-card";
+import { LiveWallpaperPreview } from "../../_components/live-wallpaper-preview";
 import { getWallpapersData } from "../../_data/cms-data";
 
 export const metadata: Metadata = {
@@ -39,23 +40,19 @@ export default async function LiveWallpaperPage() {
           <p className="eyebrow"><span className="eyebrowDot" /> THE MOTION SERIES · 4K WALLPAPER STUDIO</p>
           <h1>Bring your screen <span>to life.</span></h1>
           <p className="liveLead">
-            A more immersive take on phone wallpapers. Explore atmospheric scenes,
-            luminous colour and motion-inspired artwork curated for a beautifully personal screen.
+            A real animated wallpaper, made in the Studio. Preview the original Violet Tide loop and export an 8-second video made for your phone.
           </p>
           <div className="liveHeroActions">
-            <a className="primaryButton" href="#live-collection">Explore the collection <Icon name="arrow" size={18} /></a>
+            <a className="primaryButton" href="#live-preview">Preview live wallpaper <Icon name="arrow" size={18} /></a>
             <Link className="secondaryButton" href="/explore">Browse all wallpapers</Link>
           </div>
           <div className="liveHeroNote"><span className="livePulse" /> NEW VISUAL COLLECTION <span>·</span> MOBILE FIRST</div>
         </div>
-        <div className="liveHeroVisual">
+        <div className="liveHeroVisual" id="live-preview">
           <div className="liveVisualGlow" />
-          <div className="livePhoneFrame">
-            <Image src="/wallpapers/violet-orbit.webp" alt="Violet ringed planet above a still lake in a cinematic night sky" fill priority unoptimized sizes="(max-width: 760px) 70vw, 360px" />
-            <div className="livePhoneOverlay"><span>10:08</span><small>FRIDAY, 12 DECEMBER</small></div>
-          </div>
-          <div className="liveFloatingLabel"><span className="livePulse" /> IMMERSIVE VISUALS</div>
-          <div className="liveVisualCaption">01 / THE COSMIC EDITION</div>
+          <LiveWallpaperPreview />
+          <div className="liveFloatingLabel"><span className="livePulse" /> ORIGINAL STUDIO WALLPAPER</div>
+          <div className="liveVisualCaption">01 / VIOLET TIDE · MOTION SERIES</div>
         </div>
       </section>
 
@@ -79,20 +76,32 @@ export default async function LiveWallpaperPage() {
       <section className="liveCollection contentShell" id="live-collection">
         <div className="liveSectionHeading">
           <div><p className="eyebrow">CURATED FOR YOUR DISPLAY</p><h2>The live <span>wallpaper edit.</span></h2></div>
-          <span className="liveCount">{results.length.toString().padStart(2, "0")} DESIGNS</span>
+          <span className="liveCount">{(results.length + (results.some((item) => item.slug === "violet-tide") ? 0 : 1)).toString().padStart(2, "0")} DESIGNS</span>
         </div>
         {results.length > 0 ? (
           <div className="wallpaperGrid">
             {results.map((wallpaper, index) => (
-              <WallpaperCard wallpaper={wallpaper} priority={index < 2} key={wallpaper.slug} />
+              <div className="liveCmsWallpaper" key={wallpaper.slug}>
+                <WallpaperCard wallpaper={wallpaper} priority={index < 2} />
+                {wallpaper.liveVideoSrc ? (
+                  <a className="liveCmsDownload" href={`/api/wallpaper-download?source=${encodeURIComponent(wallpaper.liveVideoSrc)}&filename=${wallpaper.slug}-live-wallpaper.${wallpaper.liveVideoSrc.toLowerCase().includes(".mp4") ? "mp4" : "webm"}`}>
+                    <Icon name="download" size={16} /> Download live video
+                  </a>
+                ) : null}
+              </div>
             ))}
           </div>
         ) : (
-          <div className="liveEmpty">
-            <div className="liveEmptyMark"><Icon name="sparkles" size={26} /></div>
-            <div><p className="eyebrow">THE FIRST DROP IS IN THE WORKS</p><h3>Something beautiful is on its way.</h3><p>We’re preparing the first dedicated designs for this collection. New wallpapers will appear here as soon as they are published in Studio.</p></div>
-            <Link className="secondaryButton" href="/explore">Discover available wallpapers <Icon name="arrow" size={17} /></Link>
-          </div>
+          <article className="liveFeaturedAsset">
+            <div className="liveFeaturedArtwork" aria-hidden="true"><span>V</span><i /><b /></div>
+            <div className="liveFeaturedCopy">
+              <p className="eyebrow">01 / ORIGINAL STUDIO DROP</p>
+              <h3>Violet Tide</h3>
+              <p>A seamless cosmic loop with a luminous ringed world, flowing aurora ribbons and a dark reflective horizon. Download the animated video from the preview above.</p>
+              <a className="textLink" href="#live-preview">Go to live wallpaper download <Icon name="arrow" size={17} /></a>
+            </div>
+            <span className="liveFormatPill">720P · 8 SEC LOOP</span>
+          </article>
         )}
       </section>
 
