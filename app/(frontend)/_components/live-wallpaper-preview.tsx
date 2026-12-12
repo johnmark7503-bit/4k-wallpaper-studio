@@ -144,6 +144,8 @@ export function LiveWallpaperPreview() {
   const timeoutRef = useRef<number | null>(null);
   const [recording, setRecording] = useState(false);
   const [message, setMessage] = useState("");
+  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [downloadName, setDownloadName] = useState("violet-tide-live-wallpaper.webm");
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -203,15 +205,13 @@ export function LiveWallpaperPreview() {
         const extension = isMp4 ? "mp4" : "webm";
         const blob = new Blob(chunks, { type: recorder.mimeType || mimeType });
         const objectUrl = URL.createObjectURL(blob);
-        const anchor = document.createElement("a");
-        anchor.href = objectUrl;
-        anchor.download = `violet-tide-live-wallpaper.${extension}`;
-        document.body.appendChild(anchor);
-        anchor.click();
-        anchor.remove();
-        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30_000);
+        setDownloadUrl((previous) => {
+          if (previous) URL.revokeObjectURL(previous);
+          return objectUrl;
+        });
+        setDownloadName(`violet-tide-live-wallpaper.${extension}`);
         setRecording(false);
-        setMessage(`Your ${extension.toUpperCase()} wallpaper is ready. Use a video-wallpaper app to set it on Android.`);
+        setMessage(`Your ${extension.toUpperCase()} wallpaper is ready. Tap Save video, then choose it in a video-wallpaper app on Android.`);
       };
 
       recorder.start(250);
@@ -227,7 +227,8 @@ export function LiveWallpaperPreview() {
   useEffect(() => () => {
     if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
     if (recorderRef.current && recorderRef.current.state !== "inactive") recorderRef.current.stop();
-  }, []);
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  }, [downloadUrl]);
 
   return (
     <div className="liveWallpaperPlayer">
@@ -235,11 +236,17 @@ export function LiveWallpaperPreview() {
         <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} aria-label="Animated Violet Tide cosmic live wallpaper preview" />
         <div className="livePhoneOverlay"><span>10:08</span><small>THE VIOLET TIDE</small></div>
       </div>
-      <button type="button" className="liveDownloadButton" onClick={downloadVideo} disabled={recording}>
-        <span aria-hidden="true">{recording ? "◌" : "↓"}</span>
-        {recording ? "Creating wallpaper…" : "Download live wallpaper"}
-      </button>
-      <p className="liveDownloadMeta">8-second seamless loop · 720 × 1280 · MP4/WebM where supported</p>
+      {downloadUrl ? (
+        <a className="liveDownloadButton" href={downloadUrl} download={downloadName}>
+          <span aria-hidden="true">↓</span> Save video to device
+        </a>
+      ) : (
+        <button type="button" className="liveDownloadButton" onClick={downloadVideo} disabled={recording}>
+          <span aria-hidden="true">{recording ? "◌" : "↓"}</span>
+          {recording ? "Creating wallpaper…" : "Create live wallpaper download"}
+        </button>
+      )}
+      <p className="liveDownloadMeta">8-second seamless loop · 720 × 1280 · MP4/WebM where supported. On Android, set the saved video with a video-live-wallpaper app.</p>
       {message ? <p className="liveDownloadStatus" role="status">{message}</p> : null}
     </div>
   );
