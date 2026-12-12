@@ -18,9 +18,17 @@ export default async function CategoriesPage() {
     description: "Original anime-inspired warriors, mages and cinematic dark heroes — no copyrighted characters.",
     cover: "/wallpapers/liquid-titanium.webp",
   };
-  const categories = cmsCategories.some((category) => category.slug === animeCategory.slug)
-    ? cmsCategories
-    : [animeCategory, ...cmsCategories];
+  const liveWallpaperCategory = {
+    slug: "live-wallpaper",
+    name: "Live Wallpapers",
+    description: "Immersive, motion-inspired mobile backgrounds with glowing atmospheres and cinematic scenes.",
+    cover: "/wallpapers/liquid-titanium.webp",
+  };
+  const categories = [
+    ...cmsCategories.filter((category) => category.slug !== animeCategory.slug && category.slug !== liveWallpaperCategory.slug),
+    animeCategory,
+    liveWallpaperCategory,
+  ];
 
   return (
     <PageShell>
