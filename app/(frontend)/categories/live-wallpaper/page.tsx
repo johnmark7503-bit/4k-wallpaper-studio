@@ -82,11 +82,6 @@ export default async function LiveWallpaperPage() {
             {results.map((wallpaper, index) => (
               <div className="liveCmsWallpaper" key={wallpaper.slug}>
                 <WallpaperCard wallpaper={wallpaper} priority={index < 2} />
-                {wallpaper.liveVideoSrc ? (
-                  <a className="liveCmsDownload" href={`/api/wallpaper-download?source=${encodeURIComponent(wallpaper.liveVideoSrc)}&filename=${wallpaper.slug}-live-wallpaper.${wallpaper.liveVideoSrc.toLowerCase().includes(".mp4") ? "mp4" : "webm"}`}>
-                    <Icon name="download" size={16} /> Download live video
-                  </a>
-                ) : null}
               </div>
             ))}
           </div>
